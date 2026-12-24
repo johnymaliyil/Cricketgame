@@ -112,10 +112,10 @@ class Renderer {
     }
     segs.sort((s, t) => t.d - s.d);
     const P = (a, r, y) => [Math.sin(a) * r, y, Z + Math.cos(a) * r];
+    for (const s of segs) this.poly([P(s.a, 97, 0), P(s.b, 97, 0), P(s.b, 97, 21), P(s.a, 97, 21)], '#47586b'); // back walls first
     for (const s of segs) {
       const sight = Math.abs(Math.sin(s.q)) < 0.09; // sight screens behind both ends
       const shade = Math.sin(s.q) > 0.2;
-      this.poly([P(s.a, 97, 0), P(s.b, 97, 0), P(s.b, 97, 21), P(s.a, 97, 21)], '#47586b');
       for (const [r1, y1, r2, y2, col] of tiers.slice(1).reverse())
         this.poly([P(s.a, r1, y1), P(s.b, r1, y1), P(s.b, r2, y2), P(s.a, r2, y2)], shade ? '#506579' : col);
       this.poly([P(s.a, 84, 8.5), P(s.b, 84, 8.5), P(s.b, 84, 10.5), P(s.a, 84, 10.5)], '#eef1ee');
