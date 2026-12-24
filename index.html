@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyboard cricket</title>
+<meta name="claude:search" content="A playable cricket game controlled with the computer keyboard. The player bats and bowls a limited-overs match against the computer, choosing shots, timing the ball, running between wickets, and picking deliveries. Shown as a sunlit 3D stadium with a painted green scoreboard. Also called a cricket simulator, batting and bowling game or T20 arcade game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="board" hidden>
+  <div class="score"><b id="team"></b><strong id="runs"></strong><span id="overs"></span></div>
+  <div class="men"><span id="bat1"></span><span id="bat2"></span><span id="bowl"></span></div>
+  <div class="chase"><span id="need"></span><div id="over" aria-label="This over"></div></div>
+</header>
+
+<main id="stage">
+  <canvas id="view" aria-label="Cricket ground"></canvas>
+  <div id="call" aria-live="polite"></div>
+  <div id="note"></div>
+  <div id="meter" hidden><i id="fill"></i><i class="zone"></i><i class="line"></i><span>Release in the green</span></div>
+  <div class="tools">
+    <button id="mute" type="button">Sound on (M)</button>
+    <button id="pause" type="button" hidden>Pause (P)</button>
+  </div>
+
+  <section id="menu" class="sheet">
+    <h1>Keyboard cricket</h1>
+    <form id="setup">
+      <label>Your team<select id="user"></select></label>
+      <label>Opponent<select id="opp"></select></label>
+      <label>Overs a side<select id="len"><option>1</option><option selected>2</option><option>5</option><option>10</option><option>20</option></select></label>
+      <label>Difficulty<select id="level"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+      <div class="go"><button type="submit" value="bat">Bat first</button><button type="submit" value="bowl">Bowl first</button></div>
+    </form>
+    <div class="how">
+      <div><h2>Batting</h2><p><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> aim, hold before you hit</p><p><kbd>Space</kbd> along the ground</p><p><kbd>F</kbd> loft it &nbsp;<kbd>D</kbd> defend</p><p><kbd>R</kbd> run, once per run</p></div>
+      <div><h2>Bowling</h2><p><kbd>1</kbd>–<kbd>6</kbd> pick the delivery</p><p><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> move the target</p><p><kbd>Space</kbd> run up, again to release</p><p><kbd>F</kbd> change the field</p></div>
+    </div>
+  </section>
+
+  <section id="card" class="sheet" hidden>
+    <h1 id="cardTitle"></h1>
+    <p id="cardText"></p>
+    <div id="cardBody"></div>
+    <div class="go"><button id="cardGo" type="button"></button><button id="cardQuit" type="button" hidden>Quit match</button></div>
+  </section>
+</main>
+
+<footer id="keys" hidden></footer>
+<script src="js/engine.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
