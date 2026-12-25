@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Keyboard cricket",
+  "short_name": "Cricket",
+  "description": "Bat and bowl a limited-overs cricket match against the computer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#123c2c",
+  "theme_color": "#123c2c",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

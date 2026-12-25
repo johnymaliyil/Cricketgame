@@ -29,7 +29,19 @@ Tips: timing decides power, and early or late swings drag the ball to leg or off
 
 Rules covered: bowled, caught, run out, wides, no balls and strike rotation. LBW, stumpings, byes and free hits are not included.
 
+## Install as an app (PWA)
+
+Once GitHub Pages is on (Settings → Pages → Deploy from a branch → this branch, `/ (root)`), the game is at
+https://johnymaliyil.github.io/Cricketgame/
+
+- Computer or Android, in Chrome or Edge: press **Install app** in the game
+- iPhone or iPad, in Safari: Share → **Add to Home Screen**
+
+It works offline after the first visit. After changing any game file run `npm run stamp`, so installed copies update.
+
 ## Code
+
+- `sw.js`, `manifest.webmanifest` – offline cache and app details
 
 - `js/engine.js` – rules, ball physics and computer players, with no browser code
 - `js/render.js` – canvas drawing

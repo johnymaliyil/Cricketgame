@@ -5,7 +5,10 @@
 <title>Keyboard cricket</title>
 <meta name="claude:search" content="A playable cricket game controlled with the computer keyboard. The player bats and bowls a limited-overs match against the computer, choosing shots, timing the ball, running between wickets, and picking deliveries. Shown as a sunlit 3D stadium with a painted green scoreboard. Also called a cricket simulator, batting and bowling game or T20 arcade game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
+<meta name="theme-color" content="#123c2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,6 +24,7 @@
   <div id="note"></div>
   <div id="meter" hidden><i id="fill"></i><i class="zone"></i><i class="line"></i><span>Release in the green</span></div>
   <div class="tools">
+    <button id="install" type="button" hidden>Install app</button>
     <button id="mute" type="button">Sound on (M)</button>
     <button id="pause" type="button" hidden>Pause (P)</button>
   </div>

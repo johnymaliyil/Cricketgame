@@ -130,7 +130,7 @@
     if (v('user') === v('opp')) $('opp').value = String((+v('user') + 1) % TEAMS.length);
     remember({ user: v('user'), opp: v('opp'), len: v('len'), level: v('level') });
     match = new Cricket.Match({ user: TEAMS[v('user')], opp: TEAMS[v('opp')], overs: +v('len'), level: v('level'), batFirst: e.submitter?.value !== 'bowl' });
-    $('menu').hidden = true; $('board').hidden = $('keys').hidden = $('pause').hidden = false;
+    $('menu').hidden = $('install').hidden = true; $('board').hidden = $('keys').hidden = $('pause').hidden = false;
     document.activeElement?.blur?.(); held.clear(); sound(); acc = 0; paused = false; footer = '';
     view.aim(match, 0, true);
     note(match.humanBats ? 'Watch the ball, then press Space as it reaches you' : 'Place the target, then press Space to run in', 4);
@@ -196,6 +196,13 @@
     }
     if (e.type === 'end') { say(''); showCard(match.result.text, match.result.tie ? 'Nothing between the sides.' : match.result.userWon ? 'Well played, you won.' : 'You lost this one.', match.innings.map(table).join(''), 'Play again', toMenu); }
   };
+
+  /* ---- installable app: offline cache and install button ---- */
+  try { navigator.serviceWorker?.register('sw.js').catch(() => {}); } catch { /* not available when embedded */ }
+  let installer = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; $('install').hidden = false; });
+  addEventListener('appinstalled', () => { $('install').hidden = true; });
+  $('install').onclick = () => { $('install').hidden = true; $('install').blur(); installer?.prompt(); installer = null; };
 
   const frame = now => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;

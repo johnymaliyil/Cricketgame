@@ -5,6 +5,7 @@
   "description": "Keyboard cricket: bat and bowl a limited-overs match in the browser",
   "scripts": {
     "start": "npx --yes http-server -c-1 -o .",
-    "test": "node --test"
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
   }
 }
